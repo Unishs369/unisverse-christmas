@@ -7,3 +7,6 @@ node_modules/
 # test output
 tests/screenshots/
 __pycache__/
+
+# editor workspace file (personal)
+*.code-workspace
