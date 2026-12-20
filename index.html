@@ -2,6 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self'; media-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'self'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Unisverse Christmas Wonderland</title>
 <meta name="claude:search" content="A cozy, interactive Christmas wonderland website made as a gift for friends: snowfall, a glowing Christmas tree, happy thoughts, a compliment machine, a clickable flower garden, gift boxes that open, a letter in an envelope and five mini-games. Pastel pink, mint and lavender with Christmas red, handwritten lettering and soft animations. Also a holiday greeting card site, e-card, or advent-style feel-good page.">
@@ -20,9 +22,9 @@
 <meta name="author" content="Unish Shrestha">
 <link rel="canonical" href="https://unishs369.github.io/unisverse-christmas/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 6 L85 80 H15Z' fill='%233f9d78'/%3E%3Ccircle cx='50' cy='10' r='8' fill='%23f4c14f'/%3E%3Ccircle cx='40' cy='55' r='5' fill='%23d43350'/%3E%3Ccircle cx='60' cy='68' r='5' fill='%23ff9cba'/%3E%3Crect x='44' y='80' width='12' height='14' fill='%239a6a4f'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Great+Vibes&family=Nunito:wght@400;600;700;800&display=swap">
+<link rel="preload" href="assets/fonts/Nunito-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/DancingScript-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/fonts.css">
 <link rel="stylesheet" href="css/base.css">
 <link rel="stylesheet" href="css/sections.css">
 <link rel="stylesheet" href="css/games.css">
@@ -64,9 +66,11 @@
   <div id="hero-lights" class="lights" aria-hidden="true"></div>
   <div id="hearts" class="hearts" aria-hidden="true"></div>
   <div class="hero-copy">
+    <p id="from-ribbon" class="from-ribbon" hidden></p>
     <p class="merry">Merry Christmas</p>
     <h1 id="hero-title">Welcome to Your Little Christmas Wonderland!</h1>
     <p class="lead">A little place filled with smiles, flowers, warm wishes, and happy thoughts.</p>
+    <p id="countdown" class="countdown">Christmas is on its way</p>
     <div class="hero-actions">
       <button id="enter-btn" class="btn big" type="button">
         Enter Wonderland
@@ -207,7 +211,7 @@
     <div class="sec-head">
       <p class="kicker">The little flower garden</p>
       <h2 id="garden-title">Every flower has something to say</h2>
-      <p class="intro">Tap a flower to read its message. Keep the ones you love in your bouquet, or send one to a friend.</p>
+      <p class="intro">Tap a flower to read its message. Send it to a friend, or gather several into a bouquet and send them all at once. Your friend sees the flowers the moment they open your link.</p>
     </div>
     <div class="bed"><div id="flowerbed" class="flowerbed"></div></div>
     <div class="garden-panels">
@@ -218,18 +222,19 @@
           <p id="note-meaning" class="meaning">Eight flowers are waiting</p>
           <p id="note-msg" class="note-msg">Each flower in the garden has a little message for you. Tap one to read it.</p>
           <div class="row">
-            <button id="note-collect" class="btn" type="button" disabled>Add to my bouquet</button>
-            <button id="note-send" class="btn ghost" type="button" disabled>Send this flower</button>
+            <button id="note-send" class="btn" type="button" disabled>Send this flower</button>
+            <button id="note-collect" class="btn ghost" type="button" disabled>Add to bouquet</button>
           </div>
         </div>
       </div>
       <div class="bouquet">
-        <h3>My bouquet <span class="count">(<span id="bouquet-count">0</span>)</span></h3>
+        <h3>A bouquet for someone</h3>
+        <p class="small top">Add flowers from the garden, then send the whole bouquet as a gift.</p>
         <div class="vase"><div id="bouquet-flowers" class="bouquet-flowers"></div><div class="basket" aria-hidden="true"></div></div>
-        <p class="small">Flowers sent to friends: <b id="sent-count">0</b></p>
+        <p class="small">Flowers in bouquet: <b id="bouquet-count">0 / 12</b> · Gifts sent: <b id="sent-count">0</b></p>
         <div class="row">
-          <button id="bouquet-share" class="btn ghost" type="button" disabled>Send my bouquet</button>
-          <button id="bouquet-clear" class="btn text" type="button" disabled>Clear</button>
+          <button id="bouquet-share" class="btn" type="button" disabled>Send bouquet</button>
+          <button id="bouquet-clear" class="btn text" type="button" disabled>Start over</button>
         </div>
       </div>
     </div>
@@ -395,14 +400,18 @@
       <p class="finale-msg">May your days be filled with beautiful moments, your heart with endless happiness, and your life with countless reasons to smile. Merry Christmas! ❤️🎄</p>
       <p class="finale-sig">With love, Unish Shrestha</p>
       <p class="finale-brand">Unisverse ✨ A Little Universe of Happiness</p>
+      <form id="wish-form" class="wish-form" autocomplete="off">
+        <label for="wish-input">Make a Christmas wish</label>
+        <div class="wish-row">
+          <input id="wish-input" class="input" type="text" maxlength="80" placeholder="I wish for…" required>
+          <button class="btn" type="submit">Send it to the stars</button>
+        </div>
+        <p id="wish-reply" class="wish-reply" aria-live="polite">Your wish stays between you and the stars. It is never saved or sent anywhere.</p>
+      </form>
       <div class="row center-row">
         <button id="share-btn" class="btn big" type="button">Send Some Happiness</button>
         <button id="copy-link-btn" class="btn ghost light" type="button">Copy link</button>
         <button id="replay-snow" class="btn text light" type="button">One more sprinkle of magic</button>
-      </div>
-      <div id="copy-fallback" class="copy-fallback" hidden>
-        <label for="copy-field">Copy this and send it to a friend</label>
-        <textarea id="copy-field" rows="3" readonly></textarea>
       </div>
     </div>
   </div>
@@ -430,6 +439,42 @@
   <p id="surprise-text"></p>
   <p id="surprise-wish" class="wish"></p>
   <div class="row center-row"><button id="surprise-again" class="btn" type="button">Another surprise</button></div>
+</dialog>
+
+<dialog id="share-dlg" class="sheet" aria-labelledby="share-title">
+  <button id="share-close" class="x" type="button" aria-label="Close">×</button>
+  <h3 id="share-title">Send some happiness</h3>
+  <div id="share-preview" class="share-preview" hidden></div>
+  <label class="field" for="share-from">Your name <span>(optional, so your friend knows it's from you)</span></label>
+  <input id="share-from" class="input" type="text" maxlength="30" autocomplete="given-name" placeholder="Your first name">
+  <p class="label">Message</p>
+  <p id="share-msg" class="share-msg"></p>
+  <button id="share-native" class="btn big wide" type="button" hidden>Share…</button>
+  <div class="share-grid">
+    <a id="share-wa" class="sbtn" href="#" target="_blank" rel="noopener">WhatsApp</a>
+    <a id="share-tg" class="sbtn" href="#" target="_blank" rel="noopener">Telegram</a>
+    <a id="share-fb" class="sbtn" href="#" target="_blank" rel="noopener">Facebook</a>
+    <a id="share-x" class="sbtn" href="#" target="_blank" rel="noopener">X</a>
+    <a id="share-mail" class="sbtn" href="#" target="_blank" rel="noopener">Email</a>
+  </div>
+  <label class="field" for="share-link">Link</label>
+  <div class="copy-row">
+    <input id="share-link" class="input" type="text" readonly>
+    <button id="share-copy-link" class="btn" type="button">Copy link</button>
+  </div>
+  <button id="share-copy-msg" class="btn ghost wide" type="button">Copy message and link</button>
+</dialog>
+
+<dialog id="received" class="surprise received" aria-labelledby="received-title">
+  <button id="received-close" class="x" type="button" aria-label="Close">×</button>
+  <div id="received-art" class="received-art" aria-hidden="true"></div>
+  <p id="received-from" class="kicker">Someone sent you</p>
+  <h3 id="received-title">A little flower for you</h3>
+  <p id="received-msg"></p>
+  <div class="row center-row">
+    <button id="received-open" class="btn" type="button">Explore Unisverse</button>
+    <button id="received-back" class="btn ghost" type="button">Send one back</button>
+  </div>
 </dialog>
 
 <div id="toast" class="toast" role="status" aria-live="polite"></div>

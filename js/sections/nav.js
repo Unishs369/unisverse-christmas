@@ -39,7 +39,7 @@ export function initNav() {
   music.addEventListener('click', () => {
     const on = setMusic(!isMusicOn());
     syncButtons();
-    toast(on ? 'Playing a soft music-box "Silent Night"' : 'Music paused');
+    toast(on ? 'Playing a calm Christmas music box' : 'Music paused');
   });
   sound.addEventListener('click', () => {
     setSfx(!isSfxOn());

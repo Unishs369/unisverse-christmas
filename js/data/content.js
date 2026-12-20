@@ -218,3 +218,27 @@ export const letter = [
   'So here is my wish for you. May you slow down enough to enjoy the little moments: the smell of something baking, the glow of lights on a cold night, a song you love coming on at just the right time. May you be kind to yourself on the hard days and proud of yourself on the good ones. May your dreams feel a little closer and your worries a little lighter.',
   'Keep being exactly who you are. The world really is brighter with you in it.',
 ];
+
+export const wishReplies = [
+  'Your wish is up among the stars now. May it find its way to you.',
+  'A new star is shining tonight, and it is yours. Keep believing.',
+  'The sky heard you. Good things are already on their way.',
+  'Wish sent with love. The stars will take good care of it.',
+  'Look up: that bright new star carries your wish.',
+];
+
+// Messages that go with a shared link. The link itself is always added on its own line.
+export const shareTexts = {
+  site: () => 'Merry Christmas! 🎄 I found a little universe of happiness and thought of you. Happy thoughts, flowers, little gifts and cozy games are waiting inside. ✨',
+  flower: (g) => `🌸 I picked a little ${g.name.toLowerCase()} for you in Unisverse. Open the link to see it and read its message.`,
+  bouquet: (g) => `💐 I made you a bouquet of ${g.count} flower${g.count === 1 ? '' : 's'} in Unisverse. Open the link to see it.`,
+};
+
+// What a friend sees when they open a gift link.
+export const received = {
+  flowerTitle: (name) => `A little ${name.toLowerCase()} for you`,
+  bouquetTitle: (n) => `A bouquet of ${n} flower${n === 1 ? '' : 's'} for you`,
+  bouquetNote: 'Every flower in it was picked just for you. May your days bloom with happiness.',
+  from: (name) => (name ? `${name} sent you` : 'Someone sent you'),
+  siteRibbon: (name) => `A little gift from ${name} ♥`,
+};

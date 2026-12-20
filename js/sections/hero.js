@@ -2,7 +2,21 @@
 import { $, pick, burstFrom, reducedMotion } from '../core/util.js';
 import { sfx } from '../core/audio.js';
 
+// Days until Christmas, counted on the visitor's own calendar.
+export function countdownText(now = new Date()) {
+  const y = now.getFullYear();
+  const today = new Date(y, now.getMonth(), now.getDate());
+  if (now.getMonth() === 11 && now.getDate() === 25) return 'It is Christmas Day! Merry Christmas! 🎄';
+  if (now.getMonth() === 11 && now.getDate() === 24) return 'It is Christmas Eve. Just one more sleep!';
+  if (now.getMonth() === 11 && now.getDate() > 25) return 'Merry Christmas, and a very happy new year! ✨';
+  if (now.getMonth() === 0 && now.getDate() <= 6) return 'Happy new year! The Christmas magic is still here. ✨';
+  const days = Math.round((new Date(y, 11, 25) - today) / 86400000);
+  return `${days} sleeps until Christmas`;
+}
+
 export function initHero() {
+  $('#countdown').textContent = countdownText();
+
   const enter = $('#enter-btn');
   enter.addEventListener('click', () => {
     sfx('sparkle');

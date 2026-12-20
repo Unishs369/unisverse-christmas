@@ -1,40 +1,58 @@
-// The little flower garden: messages, a bouquet, and sending flowers to friends.
-import { $, $$, bag, store, toast, burstFrom } from '../core/util.js';
+// The little flower garden: each flower has a message. Visitors can send one flower,
+// or pick several into a bouquet and send the whole bouquet. The friend sees it when they open the link.
+import { $, $$, store, toast, burstFrom, reducedMotion } from '../core/util.js';
 import { sfx } from '../core/audio.js';
-import { share } from '../core/share.js';
+import { openShare } from '../core/share.js';
 import { flowerSVG } from '../effects/art.js';
 import { flowers } from '../data/content.js';
+
+const MAX = 12;
+const byId = new Map(flowers.map((f) => [f.id, f]));
+const isFlower = (id) => typeof id === 'string' && byId.has(id);
+
+export const bouquetArt = (ids) =>
+  `<div class="vase"><div class="bouquet-flowers">${ids.map((id, i) => `<span class="mini" style="--r:${((i % 7) - 3) * 8}deg">${flowerSVG(id)}</span>`).join('')}</div><div class="basket" aria-hidden="true"></div></div>`;
 
 export function initGarden() {
   const bed = $('#flowerbed');
   bed.innerHTML = flowers.map((f, i) => `
-    <button class="flower" type="button" data-id="${f.id}" style="--i:${i}" aria-label="${f.name}: open its message">
+    <button class="flower" type="button" data-id="${f.id}" style="--i:${i}" aria-label="${f.name}: read its message">
       <span class="sway">${flowerSVG(f.id)}</span>
       <span class="fname">${f.name}</span>
     </button>`).join('');
 
   const panel = $('#flower-note');
-  const msgBags = Object.fromEntries(flowers.map((f) => [f.id, bag(f.msgs)]));
+  const addBtn = $('#note-collect');
+  const sendBtn = $('#note-send');
+  const noteIdx = Object.fromEntries(flowers.map((f) => [f.id, 0]));
   let current = null;
-  let bouquet = store.get('bouquet', []).filter((id) => msgBags[id]);
-  const vase = $('#bouquet-flowers');
-  const bcount = $('#bouquet-count');
-  const sentCount = $('#sent-count');
-  let sent = store.get('sent', 0);
+  const saved = store.get('bouquet', []);
+  let bouquet = (Array.isArray(saved) ? saved : []).filter(isFlower).slice(-MAX);
+  let sent = Math.max(0, Number(store.get('sent', 0)) || 0);
 
-  const renderBouquet = () => {
-    vase.innerHTML = bouquet.length
-      ? bouquet.map((id, i) => `<span class="mini" style="--r:${((i % 7) - 3) * 9}deg">${flowerSVG(id)}</span>`).join('')
-      : '<span class="empty">Your bouquet is waiting for its first flower.</span>';
-    bcount.textContent = bouquet.length;
-    sentCount.textContent = sent;
+  const renderBouquet = (popLast = false) => {
+    const box = $('#bouquet-flowers');
+    box.innerHTML = bouquet.length
+      ? bouquet.map((id, i) => `<span class="mini${popLast && i === bouquet.length - 1 ? ' new' : ''}" style="--r:${((i % 7) - 3) * 8}deg">${flowerSVG(id)}</span>`).join('')
+      : '<span class="empty">Empty for now. Tap a flower, then "Add to bouquet".</span>';
+    $('#bouquet-count').textContent = `${bouquet.length} / ${MAX}`;
+    $('#sent-count').textContent = sent;
     $('#bouquet-clear').disabled = !bouquet.length;
     $('#bouquet-share').disabled = !bouquet.length;
+    addBtn.textContent = bouquet.length ? `Add to bouquet (${bouquet.length})` : 'Add to bouquet';
+  };
+
+  const markSent = () => {
+    sent++;
+    store.set('sent', sent);
+    renderBouquet();
   };
 
   const open = (id, btn) => {
-    const f = flowers.find((x) => x.id === id);
-    current = { ...f, msg: msgBags[id]() };
+    const f = byId.get(id);
+    const note = noteIdx[id];
+    noteIdx[id] = (note + 1) % f.msgs.length; // next tap shows its other message
+    current = { ...f, note, msg: f.msgs[note] };
     $$('.flower', bed).forEach((b) => b.classList.toggle('picked', b === btn));
     $('#note-art').innerHTML = flowerSVG(id);
     $('#note-name').textContent = f.name;
@@ -43,11 +61,27 @@ export function initGarden() {
     panel.classList.remove('pop');
     void panel.offsetWidth;
     panel.classList.add('pop');
-    panel.hidden = false;
-    $('#note-collect').disabled = false;
-    $('#note-send').disabled = false;
+    addBtn.disabled = false;
+    sendBtn.disabled = false;
     sfx('sparkle');
     burstFrom(btn, 8);
+  };
+
+  // A small copy of the flower flies from the message card into the basket.
+  const fly = () => {
+    if (reducedMotion()) return;
+    const from = $('#note-art').getBoundingClientRect();
+    const to = $('.bouquet .basket').getBoundingClientRect();
+    const el = document.createElement('div');
+    el.className = 'flying';
+    el.innerHTML = flowerSVG(current.id);
+    el.style.left = from.left + from.width / 2 - 30 + 'px';
+    el.style.top = from.top + 'px';
+    document.body.append(el);
+    const dx = to.left + to.width / 2 - (from.left + from.width / 2);
+    const dy = to.top - from.top - 60;
+    requestAnimationFrame(() => { el.style.transform = `translate(${dx}px, ${dy}px) scale(.6) rotate(12deg)`; el.style.opacity = '0.2'; });
+    setTimeout(() => el.remove(), 800);
   };
 
   bed.addEventListener('click', (e) => {
@@ -55,41 +89,41 @@ export function initGarden() {
     if (btn) open(btn.dataset.id, btn);
   });
 
-  $('#note-collect').addEventListener('click', (e) => {
+  addBtn.addEventListener('click', (e) => {
     if (!current) return;
-    if (bouquet.length >= 24) bouquet.shift();
+    if (bouquet.length >= MAX) {
+      toast(`Your bouquet is full with ${MAX} flowers. Send it, or start a new one.`);
+      return;
+    }
     bouquet.push(current.id);
     store.set('bouquet', bouquet);
-    renderBouquet();
+    fly();
+    setTimeout(() => renderBouquet(true), reducedMotion() ? 0 : 600);
     sfx('match');
-    burstFrom(e.currentTarget, 8);
-    toast(`${current.name} added to your bouquet`);
+    burstFrom(e.currentTarget, 6);
+    toast(`${current.name} added. Your bouquet has ${bouquet.length} flower${bouquet.length === 1 ? '' : 's'}.`);
   });
 
-  $('#note-send').addEventListener('click', async () => {
+  sendBtn.addEventListener('click', () => {
     if (!current) return;
-    const ok = await share({
+    openShare({
       title: `A ${current.name.toLowerCase()} for you`,
-      text: `I'm sending you a little ${current.name.toLowerCase()} from Unisverse: "${current.msg}"`,
+      heading: `Send this ${current.name.toLowerCase()}`,
+      preview: `<div class="sp-flower">${flowerSVG(current.id)}</div><p class="sp-note">Your friend will see this ${current.name.toLowerCase()} with its message: “${current.msg.replace(/[<>&]/g, '')}”</p>`,
+      gift: { kind: 'flower', id: current.id, name: current.name, note: current.note },
+      onShared: markSent,
     });
-    if (ok) {
-      sent++;
-      store.set('sent', sent);
-      renderBouquet();
-    }
   });
 
-  $('#bouquet-share').addEventListener('click', async () => {
-    const names = [...new Set(bouquet)].map((id) => flowers.find((f) => f.id === id).name.toLowerCase());
-    const ok = await share({
+  $('#bouquet-share').addEventListener('click', () => {
+    if (!bouquet.length) return;
+    openShare({
       title: 'A bouquet for you',
-      text: `I picked a bouquet of ${bouquet.length} flower${bouquet.length > 1 ? 's' : ''} for you in Unisverse (${names.join(', ')}). May your day bloom beautifully!`,
+      heading: 'Send your bouquet',
+      preview: `${bouquetArt(bouquet)}<p class="sp-note">Your friend will see this bouquet of ${bouquet.length} flower${bouquet.length === 1 ? '' : 's'} when they open the link.</p>`,
+      gift: { kind: 'bouquet', ids: [...bouquet], count: bouquet.length },
+      onShared: markSent,
     });
-    if (ok) {
-      sent++;
-      store.set('sent', sent);
-      renderBouquet();
-    }
   });
 
   $('#bouquet-clear').addEventListener('click', () => {
@@ -97,8 +131,11 @@ export function initGarden() {
     store.set('bouquet', bouquet);
     renderBouquet();
     sfx('soft');
-    toast('Bouquet cleared. The garden is happy to grow more!');
+    toast('Bouquet emptied. Pick some new flowers!');
   });
 
   renderBouquet();
 }
+
+// Used by the gift-link view.
+export const flowerById = (id) => (isFlower(id) ? byId.get(id) : undefined);

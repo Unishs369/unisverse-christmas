@@ -11,6 +11,8 @@ import { initGifts } from './sections/gifts.js';
 import { initLetter } from './sections/letter.js';
 import { initFinale } from './sections/finale.js';
 import { initGames } from './games/index.js';
+import { initShare } from './core/share.js';
+import { initReceived } from './sections/received.js';
 
 const safely = (name, fn) => {
   try { fn(); } catch (err) { console.error(`[Unisverse] ${name} failed`, err); }
@@ -44,4 +46,6 @@ safely('gifts', initGifts);
 safely('games', initGames);
 safely('letter', initLetter);
 safely('finale', initFinale);
+safely('share', initShare);
+safely('received', initReceived);
 $('#year').textContent = new Date().getFullYear();

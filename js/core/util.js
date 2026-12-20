@@ -102,4 +102,3 @@ export function confetti(count = 70) {
   document.body.append(frag);
 }
 
-export const wait = (ms) => new Promise((r) => setTimeout(r, ms));

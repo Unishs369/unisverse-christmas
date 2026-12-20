@@ -232,9 +232,6 @@
 .finale-sig { font-family: var(--script); font-size: 44px; color: #ffb3c8; margin: 0; line-height: 1.2; }
 .finale-brand { color: #cfe7de; margin-bottom: 26px; }
 .finale .row { justify-content: flex-start; }
-.copy-fallback { margin-top: 18px; display: grid; gap: 6px; text-align: left; }
-.copy-fallback textarea { width: 100%; font: 16px var(--sans); border-radius: 12px; padding: 10px; border: 2px solid #9fe3c6; background: #0f2d26; color: #fff; resize: vertical; }
-.finale .btn { --x: 0; }
 .finale .btn:not(.ghost):not(.text) { background: #ff7a95; color: #2b0b13; box-shadow: 0 6px 0 #c4566a, 0 10px 26px rgba(255, 122, 149, .35); }
 .finale :focus-visible { outline-color: #f4c14f; }
 .finale .hills { height: 110px; }
@@ -299,3 +296,50 @@
   .gift .box { height: 60px; }
   .gift .lid { bottom: 56px; }
 }
+
+/* ---------- Share panel and gift links ---------- */
+.from-ribbon { display: inline-block; margin: 0 0 10px; padding: 6px 16px; border-radius: 999px; background: var(--red); color: var(--on-red); font-weight: 800; font-size: 15px; box-shadow: var(--shadow); }
+.sheet { width: min(500px, calc(100vw - 24px)); max-height: calc(100svh - 24px); overflow: auto; border: 0; border-radius: 26px; padding: 26px 22px 22px; background: var(--card); color: var(--ink); box-shadow: 0 30px 80px rgba(0, 0, 0, .35); }
+.sheet::backdrop, .received::backdrop { background: rgba(40, 20, 45, .55); }
+.sheet h3 { font-family: var(--hand); font-size: 34px; margin: 0 48px 14px 0; }
+.share-preview { display: grid; justify-items: center; text-align: center; background: var(--mint); border-radius: 18px; padding: 14px 14px 12px; margin-bottom: 16px; }
+.sp-flower svg { width: 80px; height: 136px; display: block; }
+.sp-flower.big svg { width: 110px; height: 187px; }
+.sp-note { margin: 8px 0 0; font-size: 15px; font-weight: 600; max-width: 38ch; }
+.share-preview .vase, .received-art .vase { width: 100%; max-width: 320px; }
+.field { display: block; font-weight: 800; font-size: 15px; margin: 4px 0 6px; }
+.field span { font-weight: 600; color: var(--muted); }
+.label { font-weight: 800; font-size: 15px; margin: 14px 0 6px; }
+.input { width: 100%; min-height: 48px; padding: 10px 14px; font: 16px var(--sans); color: var(--ink); background: var(--bg); border: 2px solid var(--line); border-radius: 14px; }
+.input:focus { border-color: var(--red); outline: none; }
+.share-msg { white-space: pre-line; background: var(--bg); border-radius: 14px; padding: 12px 14px; font-size: 15px; margin: 0 0 16px; border: 2px dashed var(--line); }
+.wide { width: 100%; }
+#share-native { margin-bottom: 12px; }
+.share-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(92px, 1fr)); gap: 8px; margin-bottom: 16px; }
+.sbtn { display: grid; place-items: center; min-height: 46px; padding: 8px; border-radius: 14px; background: var(--lav); color: var(--ink); font-weight: 800; font-size: 15px; text-decoration: none; transition: transform .15s; }
+.sbtn:hover { transform: translateY(-2px); background: var(--pink); }
+.copy-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; margin-bottom: 10px; }
+.copy-row .btn { box-shadow: none; }
+.copy-row .btn:active { transform: translateY(1px); }
+.received { width: min(460px, calc(100vw - 24px)); }
+.received-art { display: grid; justify-items: center; margin: 4px 0 6px; }
+.received .kicker { margin-top: 6px; }
+.small.top { margin: 4px 0 0; }
+.mini.new { animation: pop .6s cubic-bezier(.3, 1.6, .5, 1); }
+.flying { position: fixed; z-index: 80; width: 60px; pointer-events: none; transition: transform .7s cubic-bezier(.5, -0.2, .6, 1), opacity .7s; }
+.flying svg { width: 60px; height: 102px; display: block; }
+@media (max-width: 420px) { .copy-row { grid-template-columns: minmax(0, 1fr); } .sheet { padding: 22px 16px 18px; } }
+
+/* ---------- Countdown and wishes ---------- */
+.countdown { display: inline-block; margin: -12px 0 24px; padding: 6px 16px; border-radius: 999px; background: light-dark(rgba(255, 255, 255, .7), rgba(39, 29, 51, .75)); color: var(--green); font-weight: 800; font-size: 16px; box-shadow: var(--shadow); }
+.wish-form { margin: 0 0 26px; padding: 18px; border-radius: 20px; background: rgba(255, 255, 255, .07); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .14); text-align: left; }
+.wish-form label { display: block; font-family: var(--hand); font-size: 28px; margin-bottom: 8px; }
+.wish-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px; }
+.wish-form .input { background: rgba(0, 0, 0, .25); color: #fff; border-color: rgba(255, 255, 255, .3); }
+.wish-form .input::placeholder { color: rgba(255, 255, 255, .6); }
+.wish-form .input:focus { border-color: #f4c14f; }
+.wish-reply { margin: 10px 0 0; font-size: 15px; color: #cfe7de; }
+.wish-star { position: absolute; z-index: 4; width: 26px; height: 26px; margin: -13px 0 0 -13px; background: #f4c14f; clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%); pointer-events: none; transition: transform 1.6s cubic-bezier(.3, .1, .3, 1); }
+.finale .twinkle.wished { background: #f4c14f; opacity: .9; }
+@media (max-width: 480px) { .wish-row { grid-template-columns: minmax(0, 1fr); } }
+.received .kicker { font-size: 30px; margin: 8px 0 2px; }

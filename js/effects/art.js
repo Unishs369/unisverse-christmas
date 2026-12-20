@@ -56,6 +56,7 @@ const HEADS = {
 };
 
 export function flowerSVG(id, cls = '') {
+  if (!Object.hasOwn(HEADS, id)) return '';
   return `<svg class="${cls}" viewBox="0 0 100 170" aria-hidden="true" focusable="false">${HEADS[id]()}</svg>`;
 }
 

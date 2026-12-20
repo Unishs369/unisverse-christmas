@@ -9,7 +9,7 @@ export function initSmile() {
   const text = $('#ticket-text');
   const machine = $('#machine');
   const counter = $('#smile-count');
-  let smiles = store.get('smiles', 0);
+  let smiles = Math.max(0, Number(store.get('smiles', 0)) || 0);
   counter.textContent = smiles;
   let busy = false;
   $('#smile-btn').addEventListener('click', async (e) => {
