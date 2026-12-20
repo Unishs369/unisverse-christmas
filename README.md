@@ -32,6 +32,10 @@ This is a fully static site: there is no server code, database, login, admin are
 - **Nothing personal is collected.** Wishes are never saved or sent. Best scores, the bouquet and the optional name for gift links stay in the visitor's own browser (`localStorage`).
 - **CORS** does not apply: the site makes no cross-site requests and offers no API.
 
+## Documentation
+
+Full documentation is in [`docs/`](docs/README.md): architecture, features, design system, content guide, sharing and gift links, music, security, testing, deployment, changelog, lessons learned and roadmap.
+
 ## Project structure
 
 ```
