@@ -3,7 +3,7 @@
 ## 20 December 2026: documentation
 - Added `docs/` (this folder), `CLAUDE.md` and the project skill `.claude/skills/unisverse-site/SKILL.md`.
 - Moved the browser test into `tests/e2e_test.py` (starts its own server, exits 1 on failure).
-- Added `tools/make_og_image.py` and `tools/fetch_fonts.py`.
+- Added `tools/make_og_image.py`, `tools/fetch_fonts.py` and `tools/export_project.py` (whole project in one file).
 
 ## 20 December 2026: version 2, gifts, calm music and security
 **Asked for:** better share messages (the one-line copy broke in the address bar), calmer Christmas music,

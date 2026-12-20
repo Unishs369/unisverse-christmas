@@ -56,7 +56,8 @@ unisverse-christmas/
 │   └── e2e_test.py            Automated browser test (see testing.md)
 ├── tools/
 │   ├── make_og_image.py       Rebuilds assets/og-image.png from the hero
-│   └── fetch_fonts.py         Re-downloads fonts and rewrites css/fonts.css
+│   ├── fetch_fonts.py         Re-downloads fonts and rewrites css/fonts.css
+│   └── export_project.py      Writes Unisverse-full-code.md: every file in one readable document
 └── docs/                      This documentation
 ```
 

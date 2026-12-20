@@ -10,3 +10,6 @@ __pycache__/
 
 # editor workspace file (personal)
 *.code-workspace
+
+# full-code export (regenerate with py tools/export_project.py)
+Unisverse-full-code.md
