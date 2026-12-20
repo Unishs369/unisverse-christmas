@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Unisverse Christmas Wonderland</title>
+<meta name="claude:search" content="A cozy, interactive Christmas wonderland website made as a gift for friends: snowfall, a glowing Christmas tree, happy thoughts, a compliment machine, a clickable flower garden, gift boxes that open, a letter in an envelope and five mini-games. Pastel pink, mint and lavender with Christmas red, handwritten lettering and soft animations. Also a holiday greeting card site, e-card, or advent-style feel-good page.">
+<meta name="description" content="Unisverse: A Little Universe of Happiness. A Christmas wonderland of happy thoughts, flowers, gifts and games, created with love by Unish Shrestha.">
+<meta name="theme-color" content="#fde4ec">
+<meta property="og:title" content="Unisverse – A Little Universe of Happiness">
+<meta property="og:description" content="A little Christmas wonderland filled with smiles, flowers, warm wishes and happy thoughts. Created with love by Unish Shrestha.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 6 L85 80 H15Z' fill='%233f9d78'/%3E%3Ccircle cx='50' cy='10' r='8' fill='%23f4c14f'/%3E%3Ccircle cx='40' cy='55' r='5' fill='%23d43350'/%3E%3Ccircle cx='60' cy='68' r='5' fill='%23ff9cba'/%3E%3Crect x='44' y='80' width='12' height='14' fill='%239a6a4f'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Great+Vibes&family=Nunito:wght@400;600;700;800&display=swap">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/sections.css">
+<link rel="stylesheet" href="css/games.css">
+</head>
+<body>
+<a class="skip" href="#welcome">Skip to the wonderland</a>
+<canvas id="snow" aria-hidden="true"></canvas>
+
+<header class="nav">
+  <a class="brand" href="#home" aria-label="Unisverse, back to the start">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l2.6 6.9 7.4.3-5.8 4.6 2 7.2L12 16.4l-6.2 4.1 2-7.2L2 8.7l7.4-.3z" fill="#f4c14f"/></svg>
+    <span>Unisverse</span>
+  </a>
+  <nav class="nav-links" aria-label="Sections">
+    <a href="#thoughts">Thoughts</a>
+    <a href="#smile">Smile</a>
+    <a href="#garden">Garden</a>
+    <a href="#gifts">Gifts</a>
+    <a href="#games">Games</a>
+    <a href="#letter-sec">Letter</a>
+    <a href="#finale">Surprise</a>
+  </nav>
+  <div class="toggles">
+    <button id="music-btn" class="tgl" type="button" aria-pressed="false" title="Background music">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18.5a2.5 2.5 0 1 1-2.5-2.5c.5 0 1 .1 1.5.4V5l11-2v13.5a2.5 2.5 0 1 1-2.5-2.5c.5 0 1 .1 1.5.4V7.4L10 8.8v9.7z" fill="currentColor"/></svg>
+      <span class="lbl">Music off</span>
+    </button>
+    <button id="sfx-btn" class="tgl" type="button" aria-pressed="true" title="Sound effects">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path class="waves" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>
+      <span class="lbl">Sounds on</span>
+    </button>
+  </div>
+</header>
+
+<main>
+<!-- A. Welcome to Christmas Wonderland -->
+<section id="home" class="hero" tabindex="-1" aria-labelledby="hero-title">
+  <div id="hero-sky" class="sky" aria-hidden="true"></div>
+  <div id="hero-lights" class="lights" aria-hidden="true"></div>
+  <div id="hearts" class="hearts" aria-hidden="true"></div>
+  <div class="hero-copy">
+    <p class="merry">Merry Christmas</p>
+    <h1 id="hero-title">Welcome to Your Little Christmas Wonderland!</h1>
+    <p class="lead">A little place filled with smiles, flowers, warm wishes, and happy thoughts.</p>
+    <div class="hero-actions">
+      <button id="enter-btn" class="btn big" type="button">
+        Enter Wonderland
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v13m0 0l-5-5m5 5l5-5" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+    <div class="tagline">
+      <strong>Unisverse ✨</strong>
+      <span>A Little Universe of Happiness.</span>
+      <span>Created with love by Unish Shrestha ❤️</span>
+    </div>
+  </div>
+  <div class="hero-art">
+    <svg class="tree" viewBox="0 0 400 470" role="img" aria-label="A glowing Christmas tree with fairy lights, ornaments and gifts underneath">
+      <defs>
+        <linearGradient id="tg" x1="0" x2="1"><stop offset="0" stop-color="#74d3a4"/><stop offset="1" stop-color="#2f8a66"/></linearGradient>
+        <radialGradient id="starglow"><stop offset="0" stop-color="#ffe9a3" stop-opacity=".95"/><stop offset="1" stop-color="#ffe9a3" stop-opacity="0"/></radialGradient>
+        <radialGradient id="shine" cx=".35" cy=".3" r=".6"><stop offset="0" stop-color="#fff" stop-opacity=".85"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/></radialGradient>
+      </defs>
+      <ellipse cx="200" cy="446" rx="175" ry="15" fill="#5a3b55" opacity=".12"/>
+      <rect x="186" y="395" width="28" height="46" rx="4" fill="#9a6a4f"/><rect x="200" y="395" width="14" height="46" fill="#7e533c"/>
+      <path d="M50 405 Q200 445 350 405 L200 220Z" fill="url(#tg)"/>
+      <path d="M200 220 L350 405 Q275 425 200 425Z" fill="#14503b" opacity=".28"/>
+      <path d="M50 405 Q200 445 350 405" stroke="#fff" stroke-width="9" fill="none" stroke-linecap="round"/>
+      <path d="M80 322 Q200 357 320 322 L200 142Z" fill="url(#tg)"/>
+      <path d="M200 142 L320 322 Q260 339.5 200 339.5Z" fill="#14503b" opacity=".28"/>
+      <path d="M80 322 Q200 357 320 322" stroke="#fff" stroke-width="8" fill="none" stroke-linecap="round"/>
+      <path d="M112 240 Q200 266 288 240 L200 72Z" fill="url(#tg)"/>
+      <path d="M200 72 L288 240 Q244 253 200 253Z" fill="#14503b" opacity=".28"/>
+      <path d="M112 240 Q200 266 288 240" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round"/>
+      <path d="M200 72 L112 240" stroke="#c8f5dd" stroke-width="2.5" opacity=".7"/><path d="M200 142 L80 322" stroke="#c8f5dd" stroke-width="2.5" opacity=".7"/><path d="M200 220 L50 405" stroke="#c8f5dd" stroke-width="2.5" opacity=".7"/>
+      <g fill="none" stroke="#ffd1df" stroke-width="3" stroke-linecap="round">
+        <path d="M168 160 Q200 176 233 150"/><path d="M134 226 Q200 252 264 214"/><path d="M112 300 Q205 334 290 290"/><path d="M90 380 Q200 414 312 372"/>
+      </g>
+      <g id="tree-bulbs"></g>
+      <g class="ornaments">
+        <circle cx="122" cy="394" r="10" fill="#d43350"/><circle cx="122" cy="394" r="10" fill="url(#shine)"/>
+        <circle cx="255" cy="352" r="9" fill="#ff9cba"/><circle cx="255" cy="352" r="9" fill="url(#shine)"/>
+        <circle cx="300" cy="399" r="9" fill="#b9a9f2"/><circle cx="300" cy="399" r="9" fill="url(#shine)"/>
+        <circle cx="158" cy="270" r="8" fill="#f4c14f"/><circle cx="158" cy="270" r="8" fill="url(#shine)"/>
+        <circle cx="248" cy="276" r="8" fill="#d43350"/><circle cx="248" cy="276" r="8" fill="url(#shine)"/>
+        <circle cx="182" cy="202" r="7" fill="#ff9cba"/><circle cx="182" cy="202" r="7" fill="url(#shine)"/>
+        <circle cx="211" cy="124" r="6" fill="#b9a9f2"/><circle cx="211" cy="124" r="6" fill="url(#shine)"/>
+      </g>
+      <circle class="star-glow" cx="200" cy="68" r="48" fill="url(#starglow)"/>
+      <polygon class="tree-star" points="200,40 207.6,59.5 228.5,60.7 212.4,74 217.6,94.3 200,83 182.4,94.3 187.6,74 171.5,60.7 192.4,59.5" fill="#f4c14f" stroke="#e5a92e" stroke-width="2" stroke-linejoin="round"/>
+      <g class="presents">
+        <rect x="88" y="398" width="64" height="46" rx="5" fill="#d43350"/><rect x="128" y="398" width="24" height="46" fill="#000" opacity=".08"/><rect x="114" y="398" width="12" height="46" fill="#f4c14f"/><rect x="88" y="414" width="64" height="10" fill="#f4c14f"/>
+        <ellipse cx="111" cy="396" rx="10" ry="6" fill="#f4c14f" transform="rotate(-20 111 396)"/><ellipse cx="129" cy="396" rx="10" ry="6" fill="#f4c14f" transform="rotate(20 129 396)"/>
+        <rect x="238" y="408" width="58" height="36" rx="5" fill="#7fd4b0"/><rect x="274" y="408" width="22" height="36" fill="#000" opacity=".08"/><rect x="261" y="408" width="10" height="36" fill="#ff7aa2"/>
+        <ellipse cx="258" cy="406" rx="8" ry="5" fill="#ff7aa2" transform="rotate(-20 258 406)"/><ellipse cx="274" cy="406" rx="8" ry="5" fill="#ff7aa2" transform="rotate(20 274 406)"/>
+        <rect x="150" y="418" width="44" height="28" rx="4" fill="#b9a9f2"/><rect x="168" y="418" width="8" height="28" fill="#fff"/><rect x="150" y="428" width="44" height="7" fill="#fff"/>
+      </g>
+    </svg>
+  </div>
+  <svg class="hills" viewBox="0 0 1440 160" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 70 C200 20 420 30 640 70 S1100 120 1440 50 V160 H0Z" class="hill-far"/>
+    <path d="M0 110 C260 70 520 80 760 108 S1200 140 1440 100 V160 H0Z" class="hill-near"/>
+  </svg>
+</section>
+
+<!-- Welcome to Unisverse -->
+<section id="welcome" class="band welcome" tabindex="-1" aria-labelledby="welcome-title">
+  <div class="wrap welcome-grid">
+    <svg class="bauble" viewBox="0 0 240 300" aria-hidden="true">
+      <path d="M120 0 V60" stroke="#c9a14a" stroke-width="2"/>
+      <rect x="100" y="58" width="40" height="22" rx="5" fill="#f4c14f"/><rect x="104" y="64" width="32" height="3" fill="#e5a92e"/><rect x="104" y="71" width="32" height="3" fill="#e5a92e"/>
+      <circle cx="120" cy="172" r="92" fill="#d43350"/>
+      <path d="M190 112 A92 92 0 0 1 60 242 A100 100 0 0 0 190 112Z" fill="#a3203a" opacity=".45"/>
+      <path d="M30 168 Q120 214 210 168" stroke="#ffd1df" stroke-width="12" fill="none"/>
+      <path d="M36 140 Q120 178 204 140" stroke="#fff6e9" stroke-width="3" fill="none" stroke-dasharray="2 9" stroke-linecap="round"/>
+      <text x="120" y="190" text-anchor="middle" class="mono">U</text>
+      <ellipse cx="82" cy="122" rx="22" ry="12" fill="#fff" opacity=".35" transform="rotate(-35 82 122)"/>
+    </svg>
+    <div class="welcome-copy">
+      <h2 id="welcome-title">Welcome to Unisverse ✨</h2>
+      <p class="big-text">A little universe created with love, where happiness blooms, flowers speak, positive thoughts shine, and every little moment brings a smile.</p>
+      <p class="sig">Unish Shrestha</p>
+      <ul class="pills" aria-label="What is waiting for you">
+        <li><a href="#thoughts">Happy thoughts</a></li>
+        <li><a href="#smile">Make me smile</a></li>
+        <li><a href="#garden">Flower garden</a></li>
+        <li><a href="#gifts">Surprise gifts</a></li>
+        <li><a href="#games">Little games</a></li>
+        <li><a href="#letter-sec">A letter for you</a></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- B. Positive thoughts -->
+<section id="thoughts" class="band pink" aria-labelledby="thoughts-title">
+  <div class="wrap split">
+    <div>
+      <p class="kicker">Daily happiness</p>
+      <h2 id="thoughts-title">Positive thoughts for your heart</h2>
+      <p class="intro">Little thoughts about life, friendship, kindness, hope, dreams, self-love and gratitude. Take one whenever you need it. They never run out.</p>
+      <button id="thought-btn" class="btn big" type="button">Give Me a Little Happiness</button>
+      <p class="small">Thought <b id="thought-count">1</b> of <span id="thought-total">42</span>, always a different one</p>
+    </div>
+    <figure id="thought-card" class="quote-card" aria-live="polite">
+      <span class="tape" aria-hidden="true"></span>
+      <span class="chip" id="thought-cat">Sweet reminder</span>
+      <blockquote id="thought-text">You are more special than you think.</blockquote>
+      <figcaption>from Unisverse, with love</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- F. Random compliment machine -->
+<section id="smile" class="band lav" aria-labelledby="smile-title">
+  <div class="wrap split reverse">
+    <div class="machine-wrap">
+      <div class="machine" id="machine" aria-hidden="true">
+        <div class="m-top">Smile-o-matic</div>
+        <div class="m-screen"><span class="m-heart">♥</span></div>
+        <div class="m-dials"><i></i><i></i><i></i></div>
+        <div class="m-slot"></div>
+      </div>
+      <div class="ticket out" id="ticket">
+        <p id="ticket-text" aria-live="polite">You have a beautiful soul.</p>
+        <span>Unisverse smile ticket</span>
+      </div>
+    </div>
+    <div>
+      <p class="kicker">Compliment machine</p>
+      <h2 id="smile-title">A machine that only makes smiles</h2>
+      <p class="intro">Press the big button and the Smile-o-matic prints a sweet compliment, just for you. Every word of it is true.</p>
+      <button id="smile-btn" class="btn big" type="button">Make Me Smile</button>
+      <p class="small">Smiles made on this device: <b id="smile-count">0</b></p>
+    </div>
+  </div>
+</section>
+
+<!-- C. The little flower garden -->
+<section id="garden" class="band mint" aria-labelledby="garden-title">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="kicker">The little flower garden</p>
+      <h2 id="garden-title">Every flower has something to say</h2>
+      <p class="intro">Tap a flower to read its message. Keep the ones you love in your bouquet, or send one to a friend.</p>
+    </div>
+    <div class="bed"><div id="flowerbed" class="flowerbed"></div></div>
+    <div class="garden-panels">
+      <div id="flower-note" class="note">
+        <div id="note-art" class="note-art" aria-hidden="true"></div>
+        <div class="note-body" aria-live="polite">
+          <h3 id="note-name">Pick a flower</h3>
+          <p id="note-meaning" class="meaning">Eight flowers are waiting</p>
+          <p id="note-msg" class="note-msg">Each flower in the garden has a little message for you. Tap one to read it.</p>
+          <div class="row">
+            <button id="note-collect" class="btn" type="button" disabled>Add to my bouquet</button>
+            <button id="note-send" class="btn ghost" type="button" disabled>Send this flower</button>
+          </div>
+        </div>
+      </div>
+      <div class="bouquet">
+        <h3>My bouquet <span class="count">(<span id="bouquet-count">0</span>)</span></h3>
+        <div class="vase"><div id="bouquet-flowers" class="bouquet-flowers"></div><div class="basket" aria-hidden="true"></div></div>
+        <p class="small">Flowers sent to friends: <b id="sent-count">0</b></p>
+        <div class="row">
+          <button id="bouquet-share" class="btn ghost" type="button" disabled>Send my bouquet</button>
+          <button id="bouquet-clear" class="btn text" type="button" disabled>Clear</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- D. Christmas wishes and surprise gifts -->
+<section id="gifts" class="band cream" aria-labelledby="gifts-title">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="kicker">Wishes and surprises</p>
+      <h2 id="gifts-title">Christmas cards and gifts, all for you</h2>
+      <p class="intro">Flip through the cards, then unwrap the presents under the tree. Each one hides a little surprise.</p>
+    </div>
+    <div class="cards-shell">
+      <button id="cards-prev" class="round" type="button" aria-label="Previous card"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <div id="cards" class="cards" tabindex="0" aria-label="Christmas greeting cards. Use the left and right arrow keys to browse."></div>
+      <button id="cards-next" class="round" type="button" aria-label="Next card"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    </div>
+    <h3 class="sub">Under the tree <span class="small">(opened: <b id="gifts-opened">0</b>)</span></h3>
+    <div id="gift-grid" class="gift-grid"></div>
+    <div class="center">
+      <button id="surprise-btn" class="btn big glow" type="button">Open Your Christmas Surprise</button>
+    </div>
+  </div>
+</section>
+
+<!-- E. Little games and fun corner -->
+<section id="games" class="band lav" aria-labelledby="games-title">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="kicker">Fun corner</p>
+      <h2 id="games-title">Little games for happy minutes</h2>
+      <p class="intro">Five cozy games. Your best scores are remembered on this device.</p>
+    </div>
+    <div class="games">
+      <div id="game-tabs" class="tabs" role="tablist" aria-label="Mini-games">
+        <button role="tab" type="button" id="t-memory" aria-controls="g-memory" aria-selected="true" data-game="memory">Memory</button>
+        <button role="tab" type="button" id="t-emoji" aria-controls="g-emoji" aria-selected="false" tabindex="-1" data-game="emoji">Emoji guess</button>
+        <button role="tab" type="button" id="t-stars" aria-controls="g-stars" aria-selected="false" tabindex="-1" data-game="stars">Catch stars</button>
+        <button role="tab" type="button" id="t-wheel" aria-controls="g-wheel" aria-selected="false" tabindex="-1" data-game="wheel">Happiness wheel</button>
+        <button role="tab" type="button" id="t-quiz" aria-controls="g-quiz" aria-selected="false" tabindex="-1" data-game="quiz">Christmas quiz</button>
+      </div>
+
+      <div id="g-memory" class="panel" role="tabpanel" aria-labelledby="t-memory">
+        <div class="game-head">
+          <div><h3>Christmas memory</h3><p>Flip the cards and find all 8 matching pairs.</p></div>
+          <button class="btn ghost" type="button" data-replay>Shuffle and replay</button>
+        </div>
+        <div class="hud"><span>Moves <b data-moves>0</b></span><span>Pairs <b data-pairs>0 / 8</b></span><span>Time <b data-time>0s</b></span><span>Best <b data-best>none yet</b></span></div>
+        <div class="mem-board"></div>
+        <p class="game-status" aria-live="polite"></p>
+      </div>
+
+      <div id="g-emoji" class="panel" role="tabpanel" aria-labelledby="t-emoji" hidden>
+        <div class="game-head">
+          <div><h3>Guess the Christmas emoji</h3><p>Which Christmas word or phrase do the emoji spell out?</p></div>
+          <button class="btn ghost" type="button" data-replay>New game</button>
+        </div>
+        <div class="hud"><span>Puzzle <b data-round>1 / 8</b></span><span>Score <b data-score>0</b></span><span>Best <b data-best>none yet</b></span></div>
+        <div class="cg-progress" aria-hidden="true"><i></i></div>
+        <div class="cg-prompt emoji"></div>
+        <div class="cg-options"></div>
+        <p class="cg-feedback" aria-live="polite"></p>
+        <div class="center"><button class="btn cg-next" type="button" hidden>Next</button></div>
+      </div>
+
+      <div id="g-stars" class="panel" role="tabpanel" aria-labelledby="t-stars" hidden>
+        <div class="game-head">
+          <div><h3>Catch the falling stars</h3><p>Move the sleigh and catch as much starlight as you can in 30 seconds.</p></div>
+          <button class="btn ghost" type="button" data-replay>Restart</button>
+        </div>
+        <div class="hud"><span>Score <b data-score>0</b></span><span>Time <b data-time>30s</b></span><span>Best <b data-best>0</b></span></div>
+        <div class="stars-stage">
+          <canvas tabindex="0" aria-label="Catch the falling stars. Move the sleigh with the mouse, your finger, or the left and right arrow keys."></canvas>
+          <div class="stars-overlay">
+            <h4>Ready to catch some stars?</h4>
+            <p>Move with your mouse, finger or arrow keys. Gold stars are 1 point, pink hearts 2, and big white stars 5.</p>
+            <button class="btn stars-start" type="button">Start catching</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="g-wheel" class="panel" role="tabpanel" aria-labelledby="t-wheel" hidden>
+        <div class="game-head">
+          <div><h3>Spin the happiness wheel</h3><p>Every slice holds a compliment, a wish, a happy thought or a little joy.</p></div>
+        </div>
+        <div class="wheel-wrap">
+          <div class="wheel-box"><svg class="wheel" viewBox="0 0 300 300" role="img" aria-label="Happiness wheel with slices for Smile, Wish, Thought and Joy"></svg><span class="pointer" aria-hidden="true"></span></div>
+          <div class="wheel-result">
+            <p class="wheel-kind">Give it a spin!</p>
+            <p class="wheel-text" aria-live="polite">Something lovely is waiting on every slice.</p>
+            <button class="btn big spin-btn" type="button">Spin the wheel</button>
+            <p class="small">Spins: <b data-spins>0</b></p>
+          </div>
+        </div>
+      </div>
+
+      <div id="g-quiz" class="panel" role="tabpanel" aria-labelledby="t-quiz" hidden>
+        <div class="game-head">
+          <div><h3>Christmas quiz</h3><p>Friendly trivia about Christmas traditions, songs and stories.</p></div>
+          <button class="btn ghost" type="button" data-replay>New quiz</button>
+        </div>
+        <div class="hud"><span>Question <b data-round>1 / 8</b></span><span>Score <b data-score>0</b></span><span>Best <b data-best>none yet</b></span></div>
+        <div class="cg-progress" aria-hidden="true"><i></i></div>
+        <div class="cg-prompt question"></div>
+        <div class="cg-options"></div>
+        <p class="cg-feedback" aria-live="polite"></p>
+        <div class="center"><button class="btn cg-next" type="button" hidden>Next</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- G. A little message for you -->
+<section id="letter-sec" class="band pink" aria-labelledby="letter-title">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="kicker">A little message for you</p>
+      <h2 id="letter-title">There is a letter with your name on it</h2>
+    </div>
+    <div class="env-stage">
+      <button id="envelope" class="envelope" type="button" aria-expanded="false" aria-controls="letter" aria-label="Open the envelope">
+        <span class="env-back"></span>
+        <span class="env-paper"><span>For you ♥</span></span>
+        <span class="env-front"></span>
+        <span class="env-flap"></span>
+        <span class="env-seal" aria-hidden="true">♥</span>
+      </button>
+      <p id="env-hint" class="small">Tap the envelope to open it</p>
+    </div>
+    <article id="letter" class="letter" hidden>
+      <div id="letter-body"></div>
+      <p class="closing">With love, warmth and a sky full of snowflakes,</p>
+      <p class="letter-sig">Unish ❤️</p>
+      <p class="small">Unisverse</p>
+      <div class="center"><button id="letter-close" class="btn ghost" type="button" hidden>Fold the letter away</button></div>
+    </article>
+  </div>
+</section>
+
+<!-- H. Final Christmas surprise -->
+<section id="finale" class="finale" aria-labelledby="finale-title">
+  <div id="finale-sky" class="sky" aria-hidden="true"></div>
+  <div id="finale-lights" class="lights" aria-hidden="true"></div>
+  <div class="finale-inner">
+    <svg class="tree small-tree" viewBox="0 0 400 470" aria-hidden="true">
+      <ellipse cx="200" cy="446" rx="175" ry="15" fill="#000" opacity=".25"/>
+      <rect x="186" y="395" width="28" height="46" rx="4" fill="#9a6a4f"/>
+      <path d="M50 405 Q200 445 350 405 L200 220Z" fill="url(#tg)"/><path d="M200 220 L350 405 Q275 425 200 425Z" fill="#0b3328" opacity=".4"/>
+      <path d="M50 405 Q200 445 350 405" stroke="#fff" stroke-width="9" fill="none" stroke-linecap="round"/>
+      <path d="M80 322 Q200 357 320 322 L200 142Z" fill="url(#tg)"/><path d="M200 142 L320 322 Q260 339.5 200 339.5Z" fill="#0b3328" opacity=".4"/>
+      <path d="M80 322 Q200 357 320 322" stroke="#fff" stroke-width="8" fill="none" stroke-linecap="round"/>
+      <path d="M112 240 Q200 266 288 240 L200 72Z" fill="url(#tg)"/><path d="M200 72 L288 240 Q244 253 200 253Z" fill="#0b3328" opacity=".4"/>
+      <path d="M112 240 Q200 266 288 240" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round"/>
+      <g fill="none" stroke="#ffd1df" stroke-width="3" stroke-linecap="round" opacity=".8"><path d="M168 160 Q200 176 233 150"/><path d="M134 226 Q200 252 264 214"/><path d="M112 300 Q205 334 290 290"/><path d="M90 380 Q200 414 312 372"/></g>
+      <g id="finale-bulbs"></g>
+      <circle class="star-glow" cx="200" cy="68" r="60" fill="url(#starglow)"/>
+      <polygon class="tree-star" points="200,40 207.6,59.5 228.5,60.7 212.4,74 217.6,94.3 200,83 182.4,94.3 187.6,74 171.5,60.7 192.4,59.5" fill="#f4c14f" stroke="#e5a92e" stroke-width="2" stroke-linejoin="round"/>
+    </svg>
+    <div class="finale-copy">
+      <h2 id="finale-title">Merry Christmas! ❤️🎄</h2>
+      <p class="finale-msg">May your days be filled with beautiful moments, your heart with endless happiness, and your life with countless reasons to smile. Merry Christmas! ❤️🎄</p>
+      <p class="finale-sig">With love, Unish Shrestha</p>
+      <p class="finale-brand">Unisverse ✨ A Little Universe of Happiness</p>
+      <div class="row center-row">
+        <button id="share-btn" class="btn big" type="button">Send Some Happiness</button>
+        <button id="copy-link-btn" class="btn ghost light" type="button">Copy link</button>
+        <button id="replay-snow" class="btn text light" type="button">One more sprinkle of magic</button>
+      </div>
+      <div id="copy-fallback" class="copy-fallback" hidden>
+        <label for="copy-field">Copy this and send it to a friend</label>
+        <textarea id="copy-field" rows="3" readonly></textarea>
+      </div>
+    </div>
+  </div>
+  <svg class="hills" viewBox="0 0 1440 160" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 80 C240 30 480 40 720 80 S1200 120 1440 60 V160 H0Z" fill="#d9e9e4"/>
+    <path d="M0 115 C260 80 520 90 760 115 S1200 145 1440 105 V160 H0Z" fill="#ffffff"/>
+  </svg>
+</section>
+</main>
+
+<footer class="footer">
+  <p class="foot-brand">Unisverse</p>
+  <p>Made with ❤️ by Unish Shrestha (Unisverse).<br>Spreading little moments of happiness, one smile at a time.</p>
+  <p class="small">A little world of happiness, created by Unish Shrestha · Christmas <span id="year">2026</span></p>
+</footer>
+
+<button id="to-top" class="to-top" type="button" aria-label="Back to top">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V6m0 0l-6 6m6-6l6 6" stroke="currentColor" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+</button>
+
+<dialog id="surprise" class="surprise" aria-labelledby="surprise-title">
+  <button id="surprise-close" class="x" type="button" aria-label="Close the surprise">×</button>
+  <div id="big-gift" class="big-gift" aria-hidden="true"><span class="rays"></span><span class="lid"><span class="bow"></span></span><span class="box"></span></div>
+  <h3 id="surprise-title">Your Christmas surprise</h3>
+  <p id="surprise-text"></p>
+  <p id="surprise-wish" class="wish"></p>
+  <div class="row center-row"><button id="surprise-again" class="btn" type="button">Another surprise</button></div>
+</dialog>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

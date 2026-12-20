@@ -1,0 +1,47 @@
+// Unisverse: entry point. Each part starts on its own so one problem can't stop the rest.
+import { $ } from './core/util.js';
+import { initSnow } from './effects/snow.js';
+import { stringLights, sky, treeBulbs } from './effects/art.js';
+import { initNav } from './sections/nav.js';
+import { initHero } from './sections/hero.js';
+import { initThoughts } from './sections/thoughts.js';
+import { initSmile } from './sections/smile.js';
+import { initGarden } from './sections/garden.js';
+import { initGifts } from './sections/gifts.js';
+import { initLetter } from './sections/letter.js';
+import { initFinale } from './sections/finale.js';
+import { initGames } from './games/index.js';
+
+const safely = (name, fn) => {
+  try { fn(); } catch (err) { console.error(`[Unisverse] ${name} failed`, err); }
+};
+
+safely('snow', () => initSnow($('#snow')));
+safely('art', () => {
+  const lights = ['#hero-lights', '#finale-lights'].map((s) => $(s));
+  const draw = () => lights.forEach((el) => stringLights(el));
+  draw();
+  let t;
+  const lightsObserver = new ResizeObserver(() => { clearTimeout(t); t = setTimeout(draw, 150); });
+  lightsObserver.observe(document.body);
+  sky($('#hero-sky'), 26);
+  sky($('#finale-sky'), 40);
+  const garlands = [
+    [168, 160, 200, 176, 233, 150, 4],
+    [134, 226, 200, 252, 264, 214, 6],
+    [112, 300, 205, 334, 290, 290, 7],
+    [90, 380, 200, 414, 312, 372, 8],
+  ];
+  treeBulbs($('#tree-bulbs'), garlands);
+  treeBulbs($('#finale-bulbs'), garlands);
+});
+safely('nav', initNav);
+safely('hero', initHero);
+safely('thoughts', initThoughts);
+safely('smile', initSmile);
+safely('garden', initGarden);
+safely('gifts', initGifts);
+safely('games', initGames);
+safely('letter', initLetter);
+safely('finale', initFinale);
+$('#year').textContent = new Date().getFullYear();
