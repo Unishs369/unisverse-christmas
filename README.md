@@ -59,11 +59,15 @@ js/
     content.js           Every message, thought, compliment, wish, quiz question and the letter
   sections/              One file per section (nav, hero, thoughts, smile, garden, gifts, letter, finale)
                          plus received.js, which shows a friend the flower or bouquet they were sent
+  games/                 index.js (tabs), memory.js, choice.js (emoji + quiz engine), stars.js, wheel.js
 assets/
   og-image.png           Link preview picture
   fonts/                 Font files
 _headers                 Security headers for Netlify
-  games/                 index.js (tabs), memory.js, choice.js (emoji + quiz engine), stars.js, wheel.js
+tests/e2e_test.py        Automated browser test: py tests/e2e_test.py
+tools/                   make_og_image.py (link preview), fetch_fonts.py (fonts), export_project.py (all code in one file)
+docs/                    Documentation
+CLAUDE.md, .claude/      Notes and project skill for Claude Code
 ```
 
 To change any words on the site, edit `js/data/content.js`.
