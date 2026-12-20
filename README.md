@@ -65,4 +65,8 @@ No build step, no backend, no sign-up. Any static host works.
 - **Netlify**: drag this folder onto https://app.netlify.com/drop, or connect the repository with no build command and publish directory `.`.
 - **Vercel**: import the repository, choose "Other" as the framework, no build command, output directory `.`.
 
-If you move to another address, update `SITE_URL` in `js/config.js` (it is only used when the site is shown inside another page's frame).
+If you move to another address (for example a custom domain), update:
+- `SITE_URL` in `js/config.js` (used when the site is shown inside another page's frame)
+- the `og:url`, `og:image` and `canonical` addresses in `index.html` (used for link previews in chat apps)
+
+`assets/og-image.png` is the 1200×630 preview picture shown when the link is shared.
