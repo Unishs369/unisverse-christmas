@@ -1,15 +1,15 @@
 # Roadmap
 
-Decision expected on **25 December 2026**. The site needs no changes before then: the countdown already
-switches to Christmas Day and New Year wording by itself.
+## Completed
+
+1. **New Year 2027 mode** ✅ (25 December 2026)
+   - Switches automatically from 26 December to 10 January via `js/core/season.js`.
+   - Canvas fireworks and gold sparkle rain instead of snow.
+   - "Happy New Year 2027" welcome, countdown to midnight on 31 December.
+   - New Year wish jar, thoughts, wishes, greeting cards, surprise messages, letter and share text.
+   - Gold and midnight blue colour accents via `css/newyear.css`.
 
 ## Proposed next steps
-
-1. **New Year mode (recommended first, live before 26 December)**
-   - Switches automatically from 26 December to about 10 January.
-   - Fireworks and gold sparkles instead of snow, "Happy New Year" welcome, countdown to midnight on 31 December.
-   - A private wish jar for the new year.
-   - New-year thoughts and wishes, a New Year final message, New Year surprises and quiz.
 
 2. **Year-round seasons** (switch automatically by date)
    | When | Look |

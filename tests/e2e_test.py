@@ -217,11 +217,14 @@ def run(p, label, viewport, mobile=False, dark=False):
         check("empty wish not sent", pg.locator(".twinkle.wished").count() == 0)
         pg.fill("#wish-input", "Happiness for everyone"); pg.press("#wish-input", "Enter"); time.sleep(2)
         check("wish becomes a star", pg.locator(".twinkle.wished").count() == 1 and pg.input_value("#wish-input") == "")
-        replies = pg.evaluate("import('/js/data/content.js').then(m => m.wishReplies)")
+        season = pg.get_attribute("html", "data-season") or "christmas"
+        replies_key = "nyWishReplies" if season == "newyear" else "wishReplies"
+        replies = pg.evaluate(f"import('/js/data/content.js').then(m => m.{replies_key})")
         check("wish reply", pg.text_content("#wish-reply") in replies, pg.text_content("#wish-reply"))
         pg.screenshot(path=f"{OUT}/desktop-wish.png")
         # Countdown, fonts, no third-party requests
-        check("countdown", "Christmas" in pg.text_content("#countdown"), pg.text_content("#countdown"))
+        countdown = pg.text_content("#countdown")
+        check("countdown", "Christmas" in countdown or "2027" in countdown or "New Year" in countdown, countdown)
         check("fonts self-hosted and loaded", pg.evaluate("document.fonts.check('16px Nunito') && document.fonts.check('30px \"Dancing Script\"') && document.fonts.check('30px \"Great Vibes\"')"))
         check("no third-party requests", not [u for u in reqs if not u.startswith(URL) and not u.startswith("data:")], str([u for u in reqs if not u.startswith(URL)][:3]))
         # Toggles

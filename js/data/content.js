@@ -227,6 +227,71 @@ export const wishReplies = [
   'Look up: that bright new star carries your wish.',
 ];
 
+// --- New Year 2027 content ---
+
+export const nyThoughts = [
+  { t: 'A new year is a blank book. Write a beautiful first chapter.', c: 'New beginnings' },
+  { t: 'May 2027 bring you closer to everything your heart wishes for.', c: 'New beginnings' },
+  { t: 'Every ending is just the start of something even better.', c: 'New beginnings' },
+  { t: 'You made it through another year. That alone makes you extraordinary.', c: 'Reflection' },
+  { t: 'Look back with gratitude, look forward with hope, and look around with love.', c: 'Reflection' },
+  { t: 'The best is yet to come, and it is coming for you.', c: 'Hope' },
+  { t: 'New year, same beautiful you, with even more strength and sparkle.', c: 'Self-love' },
+  { t: 'Let go of what did not work and make room for what will.', c: 'Fresh start' },
+  { t: 'You do not need a perfect plan. Just a brave first step into the new year.', c: 'Fresh start' },
+  { t: 'May 2027 surprise you with all the things you forgot to wish for.', c: 'Wishes' },
+];
+
+export const nyWishes = [
+  'May 2027 bring you joy that never fades and dreams that come true.',
+  'Wishing you a year of kindness, laughter and beautiful surprises.',
+  'May every month of 2027 bring something wonderful your way.',
+  'Here is to new adventures, deeper friendships and quieter, happier mornings.',
+  'May 2027 be the year you bloom in ways you never imagined.',
+  'Wishing you a year where every day feels a little lighter and brighter.',
+  'May 2027 wrap you in warmth and fill your life with love.',
+  'Here is to a year of brave choices, gentle days and sparkling nights.',
+];
+
+export const nySurprises = [
+  'Your New Year surprise: a sky full of fireworks, and every spark is a wish for your happiness. May 2027 be your most beautiful year yet.',
+  'Here is your surprise: a golden ticket to 365 fresh new days. Fill them with laughter, adventures and kindness.',
+  'Inside the grand box: a promise that 2027 is going to be amazing, because someone as wonderful as you deserves nothing less.',
+  'Surprise! You have been chosen to receive a year of good vibes, cozy evenings and sparkling moments. Valid all through 2027.',
+  'This surprise holds a little magic: carry it into the new year and remember that someone made an entire universe just to make you smile.',
+];
+
+export const nyGreetingCards = [
+  { title: 'Happy New Year!', text: 'May 2027 bring you peace, love and all the happiness your heart can hold.', v: 'gold' },
+  { title: 'Cheers to 2027', text: 'A brand new year, a fresh canvas, and 365 new chances to shine.', v: 'midnight' },
+  { title: 'New beginnings', text: 'May every sunrise of 2027 remind you of how far you have come and how bright your future is.', v: 'pink' },
+  { title: 'Sparkle on', text: 'Here is to the friends who stayed, the memories we made, and the adventures that await.', v: 'lav' },
+  { title: 'A golden year', text: 'May your days be golden, your nights be starlit, and your whole year be extraordinary.', v: 'cream' },
+];
+
+export const nyLetter = [
+  'Dear friend,',
+  'As one year ends and another begins, I want you to know something important: you made this year brighter just by being in it.',
+  'I made Unisverse as a little gift, because some people deserve more than a quick "Happy New Year" text. You are one of them.',
+  'This year had its sunny days and its cloudy ones. Through all of it, friends like you made the difference: the laughs over nothing, the conversations that ran too late, the quiet way you showed up when it mattered. I do not say it often enough, but I noticed, and I am grateful.',
+  'So here is my wish for you as we step into 2027. May you chase the dreams that set your heart on fire. May you be brave enough to start and kind enough to keep going. May you find joy in the little moments: a first snow, a favourite song, a message from someone who cares.',
+  'The new year is a blank page and you are the author. Write something beautiful. I believe in you.',
+];
+
+export const nyWishReplies = [
+  'Your New Year wish is soaring into the sky. May 2027 make it come true.',
+  'A golden firework just carried your wish into the stars. Believe in it.',
+  'The first star of 2027 is shining for you. Your wish is safe with it.',
+  'Wish sent! The universe has big plans for you in 2027.',
+  'Your wish is lighting up the sky. Good things are on their way.',
+];
+
+export const nyShareTexts = {
+  site: () => 'Happy New Year 2027! 🎆 I found a little universe of happiness and thought of you. Warm wishes, flowers, little gifts and cozy games are waiting inside. ✨',
+  flower: (g) => `🌸 I picked a little ${g.name.toLowerCase()} for you in Unisverse to start the new year. Open the link to see it and read its message.`,
+  bouquet: (g) => `💐 I made you a New Year bouquet of ${g.count} flower${g.count === 1 ? '' : 's'} in Unisverse. Open the link to see it.`,
+};
+
 // Messages that go with a shared link. The link itself is always added on its own line.
 export const shareTexts = {
   site: () => 'Merry Christmas! 🎄 I found a little universe of happiness and thought of you. Happy thoughts, flowers, little gifts and cozy games are waiting inside. ✨',

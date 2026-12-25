@@ -1,16 +1,18 @@
 // Positive thoughts: a new uplifting thought on every click.
 import { $, bag, burstFrom } from '../core/util.js';
+import { currentSeason } from '../core/season.js';
 import { sfx } from '../core/audio.js';
-import { thoughts } from '../data/content.js';
+import { thoughts, nyThoughts } from '../data/content.js';
 
 export function initThoughts() {
-  const next = bag(thoughts.slice(1));
+  const allThoughts = currentSeason() === 'newyear' ? [...thoughts, ...nyThoughts] : thoughts;
+  const next = bag(allThoughts.slice(1));
   const text = $('#thought-text');
   const cat = $('#thought-cat');
   const count = $('#thought-count');
   const card = $('#thought-card');
   let n = 1;
-  $('#thought-total').textContent = thoughts.length;
+  $('#thought-total').textContent = allThoughts.length;
   $('#thought-btn').addEventListener('click', (e) => {
     const t = next();
     n++;

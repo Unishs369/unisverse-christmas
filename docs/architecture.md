@@ -17,7 +17,8 @@ unisverse-christmas/
 │   ├── fonts.css              @font-face rules for the self-hosted fonts
 │   ├── base.css               Design tokens, reset, buttons, navigation, toasts, floating bits, reduced motion
 │   ├── sections.css           Hero → footer, share panel, gift view, countdown, wishes, screen sizes
-│   └── games.css              The five mini-games
+│   ├── games.css              The five mini-games
+│   └── newyear.css            New Year 2027 accent overrides (gold/midnight, card variants)
 │
 ├── js/
 │   ├── main.js                Entry point: starts every part on its own (one failure can't stop the rest)
@@ -25,12 +26,14 @@ unisverse-christmas/
 │   ├── core/
 │   │   ├── util.js            $, $$, shuffle, bag (no-repeat random), store (localStorage), toast, burst, confetti
 │   │   ├── audio.js           Sound effects + calm music (Web Audio API, no files)
-│   │   └── share.js           Share panel, gift-link building, baseUrl(), cleanName()
+│   │   ├── share.js           Share panel, gift-link building, baseUrl(), cleanName()
+│   │   └── season.js          Decides the season (christmas or newyear) from the visitor's local date
 │   ├── effects/
-│   │   ├── snow.js            Full-screen snowfall canvas
+│   │   ├── snow.js            Full-screen snowfall canvas (Christmas mode)
+│   │   ├── fireworks.js       Full-screen fireworks + gold sparkle canvas (New Year mode)
 │   │   └── art.js             Flower drawings (SVG), fairy lights, twinkling stars, tree bulbs
 │   ├── data/
-│   │   └── content.js         Every word: thoughts, compliments, flowers, gifts, wishes, quiz, letter, share texts
+│   │   └── content.js         Every word: thoughts, compliments, flowers, gifts, wishes, quiz, letter, share texts + New Year variants
 │   ├── sections/              One file per section
 │   │   ├── nav.js             Active link, music/sound toggles, back-to-top
 │   │   ├── hero.js            Enter Wonderland, floating hearts, Christmas countdown

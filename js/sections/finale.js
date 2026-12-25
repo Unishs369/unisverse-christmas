@@ -1,10 +1,26 @@
-// The final Christmas scene: share the site, copy its link, one more sprinkle of magic.
+// The final scene: share the site, copy its link, one more sprinkle of magic.
 import { $, toast, burstFrom, confetti, bag, reducedMotion } from '../core/util.js';
-import { wishReplies } from '../data/content.js';
+import { wishReplies, nyWishReplies } from '../data/content.js';
+import { currentSeason } from '../core/season.js';
 import { sfx } from '../core/audio.js';
 import { openShare, baseUrl } from '../core/share.js';
 
 export function initFinale() {
+  const isNY = currentSeason() === 'newyear';
+
+  if (isNY) {
+    const title = $('#finale-title');
+    const msg = $('.finale-msg');
+    const replayBtn = $('#replay-snow');
+    const wishLabel = $('#wish-form')?.querySelector('label');
+    const wishInput = $('#wish-input');
+    if (title) title.textContent = 'Happy New Year 2027! 🎆✨';
+    if (msg) msg.textContent = 'May 2027 bring you peace, laughter, beautiful surprises and endless reasons to smile. Here is to new beginnings and sparkling adventures. Happy New Year!';
+    if (replayBtn) replayBtn.textContent = 'One more burst of fireworks';
+    if (wishLabel) wishLabel.textContent = 'Make a New Year wish';
+    if (wishInput) wishInput.placeholder = 'In 2027, I wish for…';
+  }
+
   $('#share-btn').addEventListener('click', (e) => {
     burstFrom(e.currentTarget, 14);
     openShare({
@@ -30,7 +46,7 @@ export function initFinale() {
 
   // Make a wish: a little star rises from the box into the night sky and stays there.
   // The wish text is never stored or sent anywhere.
-  const reply = bag(wishReplies);
+  const reply = bag(isNY ? nyWishReplies : wishReplies);
   const form = $('#wish-form');
   const input = $('#wish-input');
   const sky = $('#finale-sky');

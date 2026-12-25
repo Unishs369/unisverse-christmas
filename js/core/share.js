@@ -2,9 +2,10 @@
 // It builds a gift link (the friend sees the flower or bouquet when they open it),
 // a friendly message, and offers the phone's share menu, chat apps, email and copy buttons.
 import { $, store, toast } from './util.js';
+import { currentSeason } from './season.js';
 import { sfx } from './audio.js';
 import { SITE_URL } from '../config.js';
-import { shareTexts } from '../data/content.js';
+import { shareTexts, nyShareTexts } from '../data/content.js';
 
 const framed = (() => {
   try { return window.top !== window.self; } catch { return true; }
@@ -29,7 +30,8 @@ function giftUrl(gift, from) {
 }
 
 function message(gift, from) {
-  const t = shareTexts[gift.kind](gift);
+  const texts = currentSeason() === 'newyear' ? nyShareTexts : shareTexts;
+  const t = texts[gift.kind](gift);
   return from ? `${t}\n\nWith love, ${from}` : t;
 }
 

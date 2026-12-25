@@ -1,7 +1,8 @@
-// Greeting cards carousel, gift boxes and the big Christmas surprise.
+// Greeting cards carousel, gift boxes and the big surprise.
 import { $, $$, bag, pick, burstFrom, confetti, reducedMotion } from '../core/util.js';
+import { currentSeason } from '../core/season.js';
 import { sfx } from '../core/audio.js';
-import { greetingCards, giftMessages, surprises, wishes } from '../data/content.js';
+import { greetingCards, giftMessages, surprises, wishes, nyGreetingCards, nySurprises, nyWishes } from '../data/content.js';
 
 const GIFT_STYLES = [
   ['#d43350', '#f4c14f'], ['#7fd4b0', '#e2557a'], ['#b9a9f2', '#ffffff'],
@@ -9,10 +10,26 @@ const GIFT_STYLES = [
 ];
 
 export function initGifts() {
+  const isNY = currentSeason() === 'newyear';
+  const activeCards = isNY ? nyGreetingCards : greetingCards;
+  const activeSurprises = isNY ? nySurprises : surprises;
+  const activeWishes = isNY ? nyWishes : wishes;
+
+  if (isNY) {
+    const kicker = $('#gifts .kicker');
+    const title = $('#gifts-title');
+    const intro = $('#gifts .intro');
+    const surpriseBtn = $('#surprise-btn');
+    if (kicker) kicker.textContent = 'New Year wishes and surprises';
+    if (title) title.textContent = 'New Year cards and gifts, all for you';
+    if (intro) intro.textContent = 'Flip through the cards, then unwrap the presents. Each one hides a little New Year surprise.';
+    if (surpriseBtn) surpriseBtn.textContent = 'Open Your New Year Surprise';
+  }
+
   // Cards carousel
   const track = $('#cards');
-  track.innerHTML = greetingCards.map((c, i) => `
-    <article class="gcard v-${c.v}" aria-roledescription="card" aria-label="Card ${i + 1} of ${greetingCards.length}">
+  track.innerHTML = activeCards.map((c, i) => `
+    <article class="gcard v-${c.v}" aria-roledescription="card" aria-label="Card ${i + 1} of ${activeCards.length}">
       <div class="gcard-deco" aria-hidden="true"></div>
       <h3>${c.title}</h3>
       <p>${c.text}</p>
@@ -79,10 +96,10 @@ export function initGifts() {
 
   // The big surprise
   const dlg = $('#surprise');
-  const nextSurprise = bag(surprises);
+  const nextSurprise = bag(activeSurprises);
   const showSurprise = () => {
     $('#surprise-text').textContent = nextSurprise();
-    $('#surprise-wish').textContent = pick(wishes);
+    $('#surprise-wish').textContent = pick(activeWishes);
     const big = $('#big-gift');
     big.classList.remove('open');
     void big.offsetWidth;

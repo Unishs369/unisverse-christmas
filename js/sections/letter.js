@@ -1,11 +1,13 @@
 // A little message for you: the envelope and the letter.
 import { $, burstFrom, reducedMotion } from '../core/util.js';
+import { currentSeason } from '../core/season.js';
 import { sfx } from '../core/audio.js';
-import { letter } from '../data/content.js';
+import { letter, nyLetter } from '../data/content.js';
 
 export function initLetter() {
+  const activeLetter = currentSeason() === 'newyear' ? nyLetter : letter;
   const body = $('#letter-body');
-  body.innerHTML = letter.map((p, i) => (i === 0 ? `<p class="salute">${p}</p>` : `<p>${p}</p>`)).join('');
+  body.innerHTML = activeLetter.map((p, i) => (i === 0 ? `<p class="salute">${p}</p>` : `<p>${p}</p>`)).join('');
   const env = $('#envelope');
   const paper = $('#letter');
   const toggle = (open) => {
